@@ -2,27 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Syllabus Tracker</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#1e3a8a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#f4f5f9;--card:#fff;--fg:#1b1d28;--ac:#1e3a8a;--mut:#6b7080}
-@media(prefers-color-scheme:dark){:root{--bg:#11131a;--card:#1c1f2a;--fg:#eceef5;--ac:#3b5bd0;--mut:#9ba0b3}}
-body{margin:0 auto;max-width:640px;padding:12px;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-button,select{font:inherit;border:0;border-radius:10px;padding:9px 12px;background:var(--card);color:var(--fg)}
-.on{background:var(--ac);color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
-details{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
-summary{font-weight:600}
-.ch{display:flex;gap:8px;align-items:center;padding:6px 0}
+:root{color-scheme:light dark;--bg:#eef1f8;--card:#fff;--fg:#17203a;--ac:#2743a6;--sun:#f2a900;--ok:#1f9d68;--mut:#667090;--line:#d5dbea}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1424;--card:#1a2138;--fg:#eef1fa;--ac:#4a66d6;--mut:#9aa4c4;--line:#2d3656}}
+body{margin:0 auto;max-width:640px;padding:14px 14px 40px;font:16px/1.4 'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h2,summary,.big{font-family:'Baloo Da 2',system-ui,sans-serif}
+h2{font-size:24px}
+button,input[type=date]{font:inherit;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--card);color:var(--fg)}
+.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.t0{gap:0;background:var(--card);border-radius:14px;padding:4px}
+.t0 button{flex:1;border:0;font-weight:600}
+.t1 button,.t2 button{border-radius:99px;font-size:14px}
+.t2 .on{background:var(--sun);border-color:var(--sun);color:#17203a}
+.hero{background:var(--ac);color:#fff;border-radius:18px;padding:14px 18px;margin:14px 0}
+.hero .row{margin:6px 0}
+.hero input{border:0;padding:4px 8px}
+.big{font-size:38px;font-weight:800;line-height:1.1}
+progress{appearance:none;width:100%;height:8px;border:0;border-radius:9px;overflow:hidden;background:#8883;display:block}
+progress::-webkit-progress-bar{background:#8883}
+progress::-webkit-progress-value{background:var(--sun)}
+details{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0}
+summary{font-size:18px;font-weight:600;margin-bottom:8px}
+details[open] progress{margin-bottom:8px}
+.ch{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .ch span{flex:1}
-.ch button{padding:6px}
-.note{color:var(--mut);font-size:13px;margin-left:30px;white-space:pre-wrap}
-progress{width:100%;accent-color:var(--ac)}
-input[type=checkbox]{width:20px;height:20px}
-small{color:var(--mut)}
+.ch button{padding:3px 7px;border:0;background:none;font-size:14px}
+input[type=checkbox]{appearance:none;flex:none;width:22px;height:22px;margin:0 4px 0 0;border:2px solid var(--mut);border-radius:50%}
+input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--card)}
+input:checked+span{color:var(--mut);text-decoration:line-through}
+.note{color:var(--mut);font-size:13px;margin:0 0 8px 32px;white-space:pre-wrap}
+.notice{background:var(--card);border-left:5px solid var(--sun);border-radius:12px;padding:10px 14px;margin:10px 0}
+.notice a{color:var(--ac)}
+.pick{display:flex;gap:10px;align-items:center;padding:6px 0}
+input[type=checkbox].sw{width:42px;height:24px;border-radius:99px;border:0;background:var(--line);position:relative;margin-left:auto;order:2}
+input.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+input[type=checkbox].sw:checked{background:var(--ok);box-shadow:none}
+input.sw:checked::after{left:21px}
+.me{background:var(--card);border-radius:18px;padding:20px;text-align:center;margin:14px 0}
+.me img{width:80px;height:80px;border-radius:50%}
+.t0 button{font-size:13px;padding:8px 2px}
+select,input[type=number]{font:inherit;padding:7px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);max-width:100%}
+input[type=number]{width:70px}
+#clock{font-size:38px;font-weight:800;text-align:center}
+.note a{color:var(--ac)}
+dialog{border:0;border-radius:16px;padding:18px;width:85%;max-width:420px;background:var(--card);color:var(--fg)}
+dialog::backdrop{background:#0009}
+dialog textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.ch{flex-wrap:wrap}
+.ch span{min-width:140px}
+/* compact */
+body{padding:8px 8px 24px;font-size:14px;line-height:1.3}
+h2{font-size:19px;margin:0}
+button,input[type=date],select,input[type=number]{padding:5px 9px;border-radius:8px}
+.row{gap:5px;margin:6px 0}
+.t1 button,.t2 button{font-size:12.5px;padding:4px 9px}
+.t0 button{font-size:12px;padding:5px 1px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding:8px 12px;margin:6px 0;border-radius:12px}
+.big{font-size:24px}
+.hero progress{height:6px;margin-top:4px}
+.notice{padding:6px 10px;margin:6px 0}
+details{padding:7px 10px;margin:5px 0;border-radius:10px}
+summary{font-size:15px;margin:0}
+details>progress{height:4px;margin:4px 0}
+details[open] progress{margin-bottom:2px}
+.ch{gap:2px;padding:3px 0}
+.ch span{min-width:110px}
+.ch button{padding:2px 4px;font-size:12px}
+input[type=checkbox]{width:18px;height:18px}
+.pick{padding:3px 0}
+.me{padding:12px;margin:8px 0}
+.me img{width:56px;height:56px}
+.note{font-size:12px;margin:0 0 3px 24px}
+#clock{font-size:28px}
+/* mobile layout */
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.row.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;max-width:640px;margin:0 auto;border-radius:12px 12px 0 0;border-top:1px solid var(--line);padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px))}
+.row.t1,.row.t2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.t1 button,.t2 button{flex:none;white-space:nowrap}
+/* smaller */
+body{font-size:12.5px}
+h2{font-size:16px}
+button,select,input[type=date],input[type=number]{font-size:12px;padding:4px 7px;border-radius:7px}
+.t0 button{font-size:11px;padding:4px 1px}
+.t1 button,.t2 button{font-size:11px;padding:3px 8px}
+summary{font-size:13px}
+.big{font-size:19px}
+.ch button{font-size:11px;padding:2px 3px}
+input[type=checkbox]{width:15px;height:15px}
+input[type=checkbox].sw{width:34px;height:20px}
+input.sw::after{width:14px;height:14px}
+input.sw:checked::after{left:17px}
+.note{font-size:11px}
+/* bigger text */
+body{font-size:15.5px}
+h2{font-size:20px}
+button,select,input[type=date],input[type=number]{font-size:14px}
+.t0 button{font-size:12.5px}
+.t1 button,.t2 button{font-size:13.5px}
+summary{font-size:16.5px}
+.big{font-size:26px}
+.ch button{font-size:13px}
+input[type=checkbox]{width:19px;height:19px}
+.note{font-size:13px}
+/* bigger bottom tabs */
+.row.nav button{font-size:15px;padding:12px 2px;white-space:pre-line}
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -81,7 +172,47 @@ let state = {}, user = null, db = null;
 try { state = JSON.parse(localStorage.getItem('syl')) || {}; } catch {}
 let pick = state.pick || ['Railway','JE','CBT-I'];
 const open = new Set();
-let editing = false;
+let editing = false, view = 'home', notices = [];
+fetch('notices.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).then(n => { notices = Array.isArray(n) ? n : []; render(); }).catch(() => {});
+const QUOTES = ['One chapter today is one less worry tomorrow.','Small steps every day beat one big rush.','Revise what you know, then learn one new thing.','Your seat is earned on ordinary days like this one.','Slow progress is still progress. Keep going.','Put the phone down, open the book. You will thank yourself.'];
+function board(mine) {
+  const today = new Date().setHours(0,0,0,0);
+  const day = d => new Date(d+'T00:00');
+  const list = notices.filter(n => mine.includes(n.exam) && !['lastDate','examDate','admitDate'].every(f => !n[f] ? false : day(n[f]) < today));
+  if (!list.length) return [el('div', {className:'notice', textContent:'💪 ' + QUOTES[new Date().getDate() % QUOTES.length]})];
+  return list.map(n => {
+    const lines = [['Last date to apply',n.lastDate],['Admit card',n.admitDate],['Exam date',n.examDate]].filter(x => x[1]).map(([label, d]) => {
+      const left = Math.round((day(d) - today) / 864e5);
+      return el('div', {textContent:`${label}: ${day(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})} ${left > 0 ? '('+left+' days left)' : left === 0 ? '(today)' : '(over)'}`});
+    });
+    return el('div', {className:'notice'}, el('b', {textContent:n.exam.replace('|',' ')+': '+n.title}), ...lines,
+      ...(/^https:/.test(n.link||'') ? [el('a', {href:n.link, target:'_blank', textContent:'Official notice'})] : []));
+  });
+}
+function nav() {
+  return el('div', {className:'row t0 nav'}, ...[['home','🏠\n'+t('My exams')],['explore','🔍\n'+t('Explore')],['tools','🧰\n'+t('Tools')],['profile','👤\n'+t('Profile')]].map(([v,title]) =>
+    el('button', {textContent:title, className:view===v?'on':'', onclick:() => { view = v; render(); }})));
+}
+function profile(mine) {
+  const count = el('p', {textContent:mine.length + ' exam(s) selected'});
+  if (!user) return [el('div', {className:'me'}, el('h2', {textContent:'👤 Guest'}),
+    el('p', {textContent:'Your progress is saved only on this phone.'}), count,
+    el('button', {textContent:'Sign in with Google', className:'on', onclick:() => document.getElementById('login').click()}))];
+  return [el('div', {className:'me'},
+    ...(user.photoURL ? [el('img', {src:user.photoURL, alt:'Profile photo', referrerPolicy:'no-referrer'})] : []),
+    el('h2', {textContent:user.displayName || 'Student'}), el('p', {textContent:user.email}), count,
+    el('button', {textContent:t('Logout'), onclick:async () => { if (await popup('Logout from this phone?')) document.getElementById('login').click(); }}))];
+}
+function explore(mine) {
+  return [el('p', {textContent:'Switch on the exams you are preparing for. Only these show in My exams.'}),
+    ...Object.entries(DATA).map(([sec, exams]) => el('details', {open:true}, el('summary', {textContent:sec}),
+      ...Object.keys(exams).map(x => {
+        const k = sec+'|'+x;
+        return el('label', {className:'pick'}, el('input', {type:'checkbox', className:'sw', checked:mine.includes(k), onchange:e => {
+          state.mine = e.target.checked ? [...mine, k] : mine.filter(m => m !== k); save(); render();
+        }}), el('span', {textContent:x, style:'text-decoration:none;color:inherit'}));
+      })))];
+}
 function save() {
   state.pick = pick;
   try { localStorage.setItem('syl', JSON.stringify(state)); } catch {}
@@ -93,18 +224,22 @@ function el(tag, props, ...kids) {
   return e;
 }
 function tabs(names, i) {
-  return el('div', {className:'row'}, ...names.map(n => el('button', {textContent:n, className:pick[i]===n?'on':'', onclick:() => {
+  return el('div', {className:'row t'+i}, ...names.map(n => el('button', {textContent:n, className:pick[i]===n?'on':'', onclick:() => {
     pick = [...pick.slice(0,i), n]; save(); render();
   }})));
 }
 function render() {
-  const [sec] = pick, exams = DATA[sec];
+  const app = document.getElementById('app');
+  const mine = state.mine || [];
+  if (!mine.length && view === 'home') view = 'explore';
+  if (view !== 'home') return app.replaceChildren(nav(), ...(view === 'explore' ? explore(mine) : view === 'tools' ? tools(mine) : [...profile(mine), el('div', {className:'row'}, el('button', {textContent:state.lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন', onclick:() => { state.lang = state.lang === 'bn' ? 'en' : 'bn'; save(); render(); }}))]));
+  const V = {};
+  for (const k of mine) { const [a,b] = k.split('|'); if (DATA[a] && DATA[a][b]) (V[a] = V[a] || {})[b] = DATA[a][b]; }
+  const sec = V[pick[0]] ? pick[0] : Object.keys(V)[0], exams = V[sec];
   const exam = exams[pick[1]] ? pick[1] : Object.keys(exams)[0];
   const paper = exams[exam][pick[2]] ? pick[2] : Object.keys(exams[exam])[0];
   pick = [sec, exam, paper];
-  const key = pick.join('|'), app = document.getElementById('app');
-  const dateKey = 'date|' + sec + exam;
-  const days = state[dateKey] ? Math.ceil((new Date(state[dateKey]+'T00:00') - Date.now())/864e5) : null;
+  const key = pick.join('|');
   let total = 0, done = 0;
   const cards = Object.entries(exams[exam][paper]).map(([subject, base]) => {
     const id = key+'|'+subject, list = state['list|'+id] || [...base, ...(state['add|'+id] || [])];
@@ -116,42 +251,117 @@ function render() {
       const set = x => { state[k] = {...v, ...x}; save(); render(); };
       const row = editing ? el('div', {className:'ch'},
         el('span', {textContent:ch}),
-        el('button', {textContent:'✏️', onclick:() => {
-          const t = (prompt('Correct the chapter name', ch) || '').trim();
+        el('button', {textContent:'✏️', onclick:async () => {
+          const t = ((await popup('Correct the chapter name', ch)) || '').trim();
           if (!t || t === ch) return;
           if (list.includes(t)) return alert('That chapter already exists.');
           if (state[k]) { state[id+'|'+t] = state[k]; delete state[k]; }
           keep(list.map(x => x === ch ? t : x));
         }}),
-        el('button', {textContent:'🗑', onclick:() => {
-          if (confirm('Delete "'+ch+'"?')) { delete state[k]; keep(list.filter(x => x !== ch)); }
+        el('button', {textContent:'🗑', onclick:async () => {
+          if (await popup('Delete "'+ch+'"?')) { delete state[k]; keep(list.filter(x => x !== ch)); }
         }})) : el('div', {className:'ch'},
-        el('input', {type:'checkbox', checked:!!v.done, title:'Done', onchange:e => set({done:e.target.checked})}),
+        el('input', {type:'checkbox', checked:!!v.done, title:'Done', onchange:e => set({done:e.target.checked, doneOn:e.target.checked ? ymd() : ''})}),
         el('span', {textContent:ch}),
-        el('button', {textContent:'🔁 '+(v.rev||0), title:'Revised', onclick:() => set({rev:(v.rev||0)+1})}),
+        el('button', {textContent:'🔁 '+(v.rev||0), title:'Revised', onclick:() => set({rev:(v.rev||0)+1, revOn:ymd(), prevOn:v.revOn||''})}),
+        ...(v.rev ? [el('button', {textContent:'↩', title:'Undo revision', onclick:() => set({rev:v.rev-1, revOn:v.prevOn||'', prevOn:''})})] : []),
         el('button', {textContent:v.star?'⭐':'☆', onclick:() => set({star:!v.star})}),
-        el('button', {textContent:'📝', onclick:() => { const t = prompt('Note for '+ch, v.note||''); if (t !== null) set({note:t}); }}));
-      return v.note ? [row, el('div', {className:'note', textContent:v.note})] : [row];
+        el('button', {textContent:'📝', onclick:async () => { const t = await popup('Note for '+ch, v.note||''); if (t !== null) set({note:t}); }}),
+        el('button', {textContent:'🔗', title:'Study link', onclick:async () => { let u = await popup('Paste a PDF or video link (empty removes it)', v.link||''); if (u === null) return; u = u.trim(); if (u && !/^https?:/i.test(u)) u = 'https://' + u; set({link:u}); }}));
+      return [row, ...(v.note ? [el('div', {className:'note', textContent:v.note})] : []), ...(v.link ? [el('div', {className:'note'}, el('a', {href:v.link, target:'_blank', rel:'noopener', textContent:'Open study material'}))] : [])];
     });
     total += list.length; done += n;
     return el('details', {open:open.has(id), ontoggle:e => e.target.open ? open.add(id) : open.delete(id)},
-      el('summary', {textContent:`${subject} (${n}/${list.length})`}), ...rows,
-      el('button', {textContent:'+ Add chapter', className:'on', onclick:() => {
-        const t = (prompt('Chapter name') || '').trim();
+      el('summary', {textContent:`${subject} (${n}/${list.length})`}), el('progress', {max:list.length||1, value:n}), ...rows,
+      el('button', {textContent:'+ Add chapter', className:'on', onclick:async () => {
+        const t = ((await popup('Chapter name', '')) || '').trim();
         if (t && !list.includes(t)) keep([...list, t]);
       }}),
-      ...(editing && state['list|'+id] ? [el('button', {textContent:'↩ Reset list', onclick:() => {
-        if (confirm('Go back to the original chapters?')) { delete state['list|'+id]; delete state['add|'+id]; save(); render(); }
+      ...(editing && state['list|'+id] ? [el('button', {textContent:'↩ Reset list', onclick:async () => {
+        if (await popup('Go back to the original chapters?')) { delete state['list|'+id]; delete state['add|'+id]; save(); render(); }
       }})] : []));
   });
-  app.replaceChildren(tabs(Object.keys(DATA),0), tabs(Object.keys(exams),1), tabs(Object.keys(exams[exam]),2),
-    el('div', {className:'row'}, el('small', {textContent:'Exam date:'}),
-      el('input', {type:'date', value:state[dateKey]||'', onchange:e => { state[dateKey] = e.target.value; save(); render(); }}),
-      el('b', {textContent:days === null ? '' : days >= 0 ? days+' days left' : 'Date passed'})),
-    el('div', {className:'row'}, el('button', {textContent:editing ? '✔ Finish editing' : '✏️ Edit syllabus', className:editing ? 'on' : '', onclick:() => { editing = !editing; render(); }})),
-    el('progress', {max:total, value:done}),
-    el('small', {textContent:`${Math.round(done/(total||1)*100)}% complete (${done}/${total})`}), ...cards);
+  app.replaceChildren(nav(), goal(), ...board(mine), tabs(Object.keys(V),0), tabs(Object.keys(exams),1), tabs(Object.keys(exams[exam]),2),
+    el('div', {className:'hero'},
+      el('div', {className:'big', textContent:Math.round(done/(total||1)*100)+'%'}),
+      el('div', {textContent:`${done}/${total} ${t('chapters done')}`}),
+      el('progress', {max:total||1, value:done})),
+    el('div', {className:'row'}, el('button', {textContent:editing ? '✔ Finish editing' : '✏️ ' + t('Edit syllabus'), className:editing ? 'on' : '', onclick:() => { editing = !editing; render(); }})),
+    ...cards);
 }
+
+function popup(title, value) {
+  return new Promise(done => {
+    const box = value === undefined ? null : el('textarea', {rows:3, value});
+    const d = el('dialog', {});
+    const close = r => { d.close(); d.remove(); done(r); };
+    d.append(el('b', {textContent:title}), ...(box ? [box] : []),
+      el('div', {className:'row'}, el('button', {textContent:box ? 'Save' : 'Yes', className:'on', onclick:() => close(box ? box.value : true)}),
+        el('button', {textContent:'Cancel', onclick:() => close(null)})));
+    d.oncancel = () => close(null);
+    document.body.append(d);
+    d.showModal();
+  });
+}
+const BN = {'My exams':'আমার পরীক্ষা','Explore':'খুঁজুন','Tools':'টুলস','Profile':'প্রোফাইল','Daily target':'দৈনিক লক্ষ্য','day streak':'দিনের ধারা','today':'আজ','Revise these':'রিভিশন করুন','Study timer':'পড়ার টাইমার','Mock tests':'মক টেস্ট','Starred and notes':'তারকা ও নোট','Edit syllabus':'সিলেবাস সম্পাদনা','chapters done':'অধ্যায় শেষ','Logout':'লগআউট'};
+const t = x => state.lang === 'bn' ? BN[x] || x : x;
+const ymd = (back = 0) => { const d = new Date(); d.setDate(d.getDate() - back); return d.toLocaleDateString('en-CA'); };
+const chapters = () => Object.entries(state).filter(([k,v]) => k.split('|').length === 5 && DATA[k.split('|')[0]] && !Array.isArray(v));
+const label = k => { const p = k.split('|'); return `${p[4]} (${p[1]}, ${p[3]})`; };
+const card = (title, ...kids) => el('details', {open:open.has(title), ontoggle:e => e.target.open ? open.add(title) : open.delete(title)}, el('summary', {textContent:t(title)}), ...kids);
+const line = text => el('div', {className:'ch'}, el('span', {textContent:text}));
+function goal() {
+  const count = {};
+  chapters().forEach(([,v]) => { if (v.done && v.doneOn) count[v.doneOn] = (count[v.doneOn]||0) + 1; });
+  const target = state.target || 3;
+  let streak = 0;
+  for (let i = (count[ymd()]||0) >= target ? 0 : 1; (count[ymd(i)]||0) >= target; i++) streak++;
+  return el('div', {className:'notice'}, el('b', {textContent:`🎯 ${t('today')}: ${count[ymd()]||0}/${target}   🔥 ${streak} ${t('day streak')}`}));
+}
+function tools(mine) {
+  const subjects = [...new Set(mine.flatMap(k => { const [a,b] = k.split('|'); return Object.values(DATA[a]?.[b] || {}).flatMap(Object.keys); }))];
+  const select = () => el('select', {}, ...(subjects.length ? subjects : ['General']).map(x => el('option', {textContent:x})));
+  const due = chapters().filter(([,v]) => v.done && (v.revOn || v.doneOn) && (v.revOn || v.doneOn) <= ymd(7));
+  const target = el('input', {type:'number', min:1, value:state.target||3, onchange:e => { state.target = Math.max(1, Math.round(+e.target.value) || 3); save(); render(); }});
+  const sub = select(), start = m => { state.timer = {end:Date.now() + m*60000, min:m, subject:sub.value}; save(); render(); };
+  const timer = state.timer ? [line('Studying: ' + state.timer.subject), el('div', {id:'clock'}), el('button', {textContent:'Stop (not counted)', onclick:() => { delete state.timer; save(); render(); }})]
+    : [el('div', {className:'row'}, sub, el('button', {textContent:'25 min', onclick:() => start(25)}), el('button', {textContent:'50 min', onclick:() => start(50)}))];
+  const hours = Object.entries(state.hours || {}).map(([k,m]) => line(`${k}: ${(m/60).toFixed(1)} h`));
+  const ms = select(), got = el('input', {type:'number', placeholder:'Score'}), full = el('input', {type:'number', placeholder:'Out of'});
+  const mocks = state.mocks || [];
+  const avg = {};
+  mocks.forEach(m => (avg[m.subject] = avg[m.subject] || []).push(m.got / m.total * 100));
+  const weak = Object.entries(avg).map(([k,a]) => [k, a.reduce((x,y) => x+y) / a.length]).sort((a,b) => a[1]-b[1])[0];
+  const add = el('button', {textContent:'Save', className:'on', onclick:() => {
+    const g = +got.value, f = +full.value;
+    if (got.value === '' || !(f > 0) || g > f) return alert('Enter a score and a total that is not smaller than it.');
+    state.mocks = [...mocks, {d:ymd(), subject:ms.value, got:g, total:f}]; save(); render();
+  }});
+  const history = mocks.map((m,i) => el('div', {}, el('div', {className:'ch'}, el('span', {textContent:`${m.d} ${m.subject}: ${m.got}/${m.total}`}),
+    el('button', {textContent:'🗑', onclick:async () => { if (await popup('Delete this score?')) { state.mocks = mocks.filter((_,j) => j !== i); save(); render(); } }})),
+    el('progress', {max:m.total, value:Math.max(0, m.got)}))).reverse();
+  const saved = chapters().filter(([,v]) => v.star || v.note).map(([k,v]) => line(`${v.star ? '⭐ ' : ''}${label(k)}${v.note ? ': ' + v.note : ''}`));
+  return [goal(),
+    card('Daily target', el('div', {className:'row'}, target, el('span', {textContent:'chapters a day'}))),
+    card('Revise these', ...(due.length ? due.map(([k]) => line(label(k))) : [line('Nothing due. Ticked chapters show here after 7 days.')])),
+    card('Study timer', ...timer, ...hours),
+    card('Mock tests', el('div', {className:'row'}, ms, got, full, add), ...(weak ? [line(`Weakest: ${weak[0]} (${Math.round(weak[1])}%)`)] : []), ...history),
+    card('Starred and notes', ...(saved.length ? saved : [line('Tap ☆ or 📝 on a chapter.')]))];
+}
+setInterval(() => {
+  const T = state.timer;
+  if (!T) return;
+  const left = Math.ceil((T.end - Date.now()) / 1000);
+  if (left <= 0) {
+    state.hours = {...state.hours, [T.subject]:(state.hours?.[T.subject] || 0) + T.min};
+    delete state.timer; save(); render(); alert('Session done. Take a short break.');
+  } else {
+    const c = document.getElementById('clock');
+    if (c) c.textContent = Math.floor(left/60) + ':' + String(left%60).padStart(2,'0');
+  }
+}, 1000);
+
+new MutationObserver(() => document.querySelectorAll('.t1 .on, .t2 .on').forEach(b => { b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.offsetLeft - 40; })).observe(document.getElementById('app'), {childList:true});
 
 const btn = document.getElementById('login');
 if (firebaseConfig && window.firebase) {
@@ -167,7 +377,7 @@ if (firebaseConfig && window.firebase) {
         user = u; save();
       } catch (e) { alert('Could not load your data: ' + e.message); }
     }
-    btn.textContent = u ? 'Logout' : 'Google login';
+    btn.hidden = !!u;
     render();
   });
   btn.onclick = () => {
