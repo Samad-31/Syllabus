@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus Tracker</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f9;--card:#fff;--fg:#1b1d28;--ac:#1e3a8a;--mut:#6b7080}
+@media(prefers-color-scheme:dark){:root{--bg:#11131a;--card:#1c1f2a;--fg:#eceef5;--ac:#3b5bd0;--mut:#9ba0b3}}
+body{margin:0 auto;max-width:640px;padding:12px;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+button,select{font:inherit;border:0;border-radius:10px;padding:9px 12px;background:var(--card);color:var(--fg)}
+.on{background:var(--ac);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+details{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
+summary{font-weight:600}
+.ch{display:flex;gap:8px;align-items:center;padding:6px 0}
+.ch span{flex:1}
+.ch button{padding:6px}
+.note{color:var(--mut);font-size:13px;margin-left:30px;white-space:pre-wrap}
+progress{width:100%;accent-color:var(--ac)}
+input[type=checkbox]{width:20px;height:20px}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="row"><h2 style="flex:1;margin:0">📚 Syllabus Tracker</h2><button id="login">Google login</button></div>
+<div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// Paste your Firebase config here to turn on Google login
+const firebaseConfig = null;
+
+const L = s => s.split(',');
+const Maths = L('Number System,Decimals and Fractions,LCM and HCF,Ratio and Proportion,Percentage,Mensuration,Time and Work,Time Speed Distance,Simple and Compound Interest,Profit and Loss,Algebra,Geometry,Trigonometry,Statistics');
+const Reason = L('Analogies,Series,Coding-Decoding,Blood Relations,Directions,Syllogism,Venn Diagrams,Puzzles,Data Interpretation,Statement and Conclusion');
+const GA = L('Current Affairs,Indian History,Freedom Movement,Geography,Polity and Constitution,Economy,Environment,Sports and Awards,Science and Technology');
+const Sci = L('Physics,Chemistry,Life Science');
+const Comp = L('Computer Basics,MS Office,Internet and Email,Cyber Security');
+const Eng = L('Grammar,Vocabulary,Error Spotting,Fill in the Blanks,Comprehension,Sentence Improvement');
+const rrb = {'Mathematics':Maths,'Reasoning':Reason,'General Awareness':GA};
+const rrbS = {...rrb,'General Science':Sci};
+const ssc = {'Quantitative Aptitude':Maths,'Reasoning':Reason,'English':Eng,'General Awareness':GA};
+const common = {'General Awareness':GA,'Physics and Chemistry':L('Physics,Chemistry'),'Computer':Comp,'Environment':L('Environment basics,Air Water and Noise Pollution,Waste Management,Global Warming')};
+const tech = {
+ Civil:'Engineering Mechanics,Building Construction,Building Materials,Construction of Buildings,Concrete Technology,Surveying,Computer Aided Design,Geotechnical Engineering,Hydraulics,Irrigation,Mechanics of Structures,Theory of Structures,Design of Concrete Structures,Design of Steel Structures,Transportation and Highway,Environmental Engineering,Estimating and Costing',
+ Mechanical:'Engineering Mechanics,Material Science,Strength of Materials,Machining,Welding,Grinding and Finishing,Metrology,Fluid Mechanics and Machinery,Industrial Management,Thermal Engineering',
+ Electrical:'Basic Concepts,AC Fundamentals,Measurement,Electrical Machines,Synchronous Machines,Generation Transmission and Distribution,Switchgear and Protection,Instrumentation,Estimation and Costing,Utilization of Energy,Basic Electronics'};
+const je = {'CBT-I':rrbS};
+for (const b in tech) je['CBT-II '+b] = {...common,[b+' Engineering']:L(tech[b])};
+const prelim = {'General Knowledge':GA,'Arithmetic':Maths};
+const lang = {'English':L('Essay,Precis,Letter Writing,Translation,Grammar'),'Bengali or other language':L('Essay,Precis,Letter Writing,Translation')};
+const DATA = {
+ Railway:{'JE':je,
+  'NTPC (UG)':{'CBT-I':rrb,'CBT-II':rrb},
+  'NTPC (Graduate)':{'CBT-I':rrb,'CBT-II':rrb},
+  'Group D':{'CBT':rrbS},
+  'Technician Gr I':{'CBT':{...rrb,'Computer':Comp,'Basic Science and Engineering':L('Engineering Drawing,Units and Measurements,Work Power Energy,Heat and Temperature,Basic Electricity,Levers and Simple Machines,Occupational Safety')}},
+  'Technician Gr III':{'CBT':rrbS}},
+ SSC:{'MTS':{'Session I':{'Numerical Ability':Maths,'Reasoning':Reason},'Session II':{'General Awareness':GA,'English':Eng}},
+  'CHSL':{'Tier-I':ssc,'Tier-II':{...ssc,'Computer':Comp}},
+  'CGL':{'Tier-I':ssc,'Tier-II':{...ssc,'Computer':Comp}}},
+ WBPSC:{'Miscellaneous':{'Prelims':{...prelim,'English':Eng},'Mains':{...lang,...prelim}},
+  'Clerkship':{'Part I':{...prelim,'English':Eng},'Part II':lang},
+  'WBCS':{'Prelims':{'English':Eng,'General Science':Sci,'General Studies':GA,'Mental Ability':Reason},'Mains':{...lang,...prelim,'Science and Environment':Sci,'Reasoning':Reason}},
+  'IDO':{'Written':{...prelim,'English':Eng,'Reasoning':Reason}}}
+};
+
+let state = {}, user = null, db = null;
+try { state = JSON.parse(localStorage.getItem('syl')) || {}; } catch {}
+let pick = state.pick || ['Railway','JE','CBT-I'];
+const open = new Set();
+let editing = false;
+function save() {
+  state.pick = pick;
+  try { localStorage.setItem('syl', JSON.stringify(state)); } catch {}
+  if (user) db.collection('users').doc(user.uid).set(state).catch(e => alert('Sync failed: ' + e.message));
+}
+function el(tag, props, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+function tabs(names, i) {
+  return el('div', {className:'row'}, ...names.map(n => el('button', {textContent:n, className:pick[i]===n?'on':'', onclick:() => {
+    pick = [...pick.slice(0,i), n]; save(); render();
+  }})));
+}
+function render() {
+  const [sec] = pick, exams = DATA[sec];
+  const exam = exams[pick[1]] ? pick[1] : Object.keys(exams)[0];
+  const paper = exams[exam][pick[2]] ? pick[2] : Object.keys(exams[exam])[0];
+  pick = [sec, exam, paper];
+  const key = pick.join('|'), app = document.getElementById('app');
+  const dateKey = 'date|' + sec + exam;
+  const days = state[dateKey] ? Math.ceil((new Date(state[dateKey]+'T00:00') - Date.now())/864e5) : null;
+  let total = 0, done = 0;
+  const cards = Object.entries(exams[exam][paper]).map(([subject, base]) => {
+    const id = key+'|'+subject, list = state['list|'+id] || [...base, ...(state['add|'+id] || [])];
+    const keep = l => { state['list|'+id] = l; delete state['add|'+id]; save(); render(); };
+    let n = 0;
+    const rows = list.flatMap(ch => {
+      const k = id+'|'+ch, v = state[k] || {};
+      if (v.done) n++;
+      const set = x => { state[k] = {...v, ...x}; save(); render(); };
+      const row = editing ? el('div', {className:'ch'},
+        el('span', {textContent:ch}),
+        el('button', {textContent:'✏️', onclick:() => {
+          const t = (prompt('Correct the chapter name', ch) || '').trim();
+          if (!t || t === ch) return;
+          if (list.includes(t)) return alert('That chapter already exists.');
+          if (state[k]) { state[id+'|'+t] = state[k]; delete state[k]; }
+          keep(list.map(x => x === ch ? t : x));
+        }}),
+        el('button', {textContent:'🗑', onclick:() => {
+          if (confirm('Delete "'+ch+'"?')) { delete state[k]; keep(list.filter(x => x !== ch)); }
+        }})) : el('div', {className:'ch'},
+        el('input', {type:'checkbox', checked:!!v.done, title:'Done', onchange:e => set({done:e.target.checked})}),
+        el('span', {textContent:ch}),
+        el('button', {textContent:'🔁 '+(v.rev||0), title:'Revised', onclick:() => set({rev:(v.rev||0)+1})}),
+        el('button', {textContent:v.star?'⭐':'☆', onclick:() => set({star:!v.star})}),
+        el('button', {textContent:'📝', onclick:() => { const t = prompt('Note for '+ch, v.note||''); if (t !== null) set({note:t}); }}));
+      return v.note ? [row, el('div', {className:'note', textContent:v.note})] : [row];
+    });
+    total += list.length; done += n;
+    return el('details', {open:open.has(id), ontoggle:e => e.target.open ? open.add(id) : open.delete(id)},
+      el('summary', {textContent:`${subject} (${n}/${list.length})`}), ...rows,
+      el('button', {textContent:'+ Add chapter', className:'on', onclick:() => {
+        const t = (prompt('Chapter name') || '').trim();
+        if (t && !list.includes(t)) keep([...list, t]);
+      }}),
+      ...(editing && state['list|'+id] ? [el('button', {textContent:'↩ Reset list', onclick:() => {
+        if (confirm('Go back to the original chapters?')) { delete state['list|'+id]; delete state['add|'+id]; save(); render(); }
+      }})] : []));
+  });
+  app.replaceChildren(tabs(Object.keys(DATA),0), tabs(Object.keys(exams),1), tabs(Object.keys(exams[exam]),2),
+    el('div', {className:'row'}, el('small', {textContent:'Exam date:'}),
+      el('input', {type:'date', value:state[dateKey]||'', onchange:e => { state[dateKey] = e.target.value; save(); render(); }}),
+      el('b', {textContent:days === null ? '' : days >= 0 ? days+' days left' : 'Date passed'})),
+    el('div', {className:'row'}, el('button', {textContent:editing ? '✔ Finish editing' : '✏️ Edit syllabus', className:editing ? 'on' : '', onclick:() => { editing = !editing; render(); }})),
+    el('progress', {max:total, value:done}),
+    el('small', {textContent:`${Math.round(done/(total||1)*100)}% complete (${done}/${total})`}), ...cards);
+}
+
+const btn = document.getElementById('login');
+if (firebaseConfig && window.firebase) {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+  const auth = firebase.auth();
+  auth.onAuthStateChanged(async u => {
+    if (u) {
+      try {
+        const snap = await db.collection('users').doc(u.uid).get();
+        state = {...state, ...(snap.data() || {})};
+        pick = state.pick || pick;
+        user = u; save();
+      } catch (e) { alert('Could not load your data: ' + e.message); }
+    }
+    btn.textContent = u ? 'Logout' : 'Google login';
+    render();
+  });
+  btn.onclick = () => {
+    if (!auth.currentUser) return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => alert(e.message));
+    user = null; state = {};
+    try { localStorage.removeItem('syl'); } catch {}
+    auth.signOut();
+  };
+} else btn.onclick = () => alert('Google login is not set up yet. Your ticks are saved on this phone.');
+render();
+</script>
+</body>
+</html>
